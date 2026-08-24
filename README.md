@@ -1,0 +1,1 @@
+An end-to-end regression pipeline built to predict individual medical insurance charges based on demographic, lifestyle, and clinical factors. The system incorporates robust preprocessing pipelines via Scikit-Learn's ColumnTransformer, trains an ensemble Random Forest Regressor, and serves real-time predictions through an interactive Streamlit dashboard.
