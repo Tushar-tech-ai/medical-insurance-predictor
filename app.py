@@ -1,15 +1,15 @@
 import streamlit as st
 import pandas as pd
 import pickle
-import plotly.express as px # Ek aur library install karni hogi: pip install plotly
+import plotly.express as px 
 
-# Load pipe
+
 model = pickle.load(open('insurance_model.pkl', 'rb'))
 
 st.set_page_config(page_title="Insurance Premium Predictor")
-st.title("🏥 Medical Insurance Predictor")
+st.title("Medical Insurance Predictor")
 
-# Input Fields
+
 age = st.number_input("Age", min_value=1, max_value=100, value=25)
 sex = st.selectbox("Sex", ["male", "female"])
 bmi = st.number_input("BMI", min_value=10.0, max_value=50.0, value=22.0)
@@ -18,7 +18,6 @@ smoker = st.selectbox("Smoker", ["yes", "no"])
 region = st.selectbox("Region", ["southeast", "southwest", "northeast", "northwest"])
 
 if st.button("Predict Premium"):
-    # Create DataFrame for prediction
     input_data = pd.DataFrame([[age, sex, bmi, children, smoker, region]],
                              columns=['age', 'sex', 'bmi', 'children', 'smoker', 'region'])
     
@@ -27,18 +26,18 @@ if st.button("Predict Premium"):
 
 
 
-st.divider() # Ek line khinchne ke liye
+st.divider() 
 st.subheader("📊 Data Insights")
 
-# Dataset load karein graphs ke liye
+
 df_display = pd.read_csv('insurance.csv')
 
-# Graph 1: Age vs Charges
+
 fig1 = px.scatter(df_display, x="age", y="charges", color="smoker", 
                  title="Age and Smoking effect on Premium")
 st.plotly_chart(fig1)
 
-# Graph 2: Region wise Average Charges 
+
 avg_charges = df_display.groupby('region')['charges'].mean().reset_index()
 
 fig2 = px.bar(avg_charges, x="region", y="charges", 
